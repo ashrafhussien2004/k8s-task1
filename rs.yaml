@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx-rs
+  labels:
+    app: nginx
+spec:
+  # replicas: 3
+  replicas: 2
+  selector:
+    matchLabels:
+      app: FE
+  template:
+    metadata:
+      labels:
+         app: FE
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
